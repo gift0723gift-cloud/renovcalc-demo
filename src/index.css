@@ -1,3 +1,75 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bg-canvas: #090a0d;
+  --bg-surface: #111318;
+  --bg-elevated: #171a21;
+  --text-primary: #f4f4f5;
+  --accent: #f5b841;
+  --accent-soft: #fbd37d;
+  --accent-ring: rgba(245, 184, 65, 0.85);
+}
+
+@layer base {
+  html,
+  body {
+    scroll-behavior: smooth;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    caret-color: var(--accent);
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    max-width: 100%;
+    scrollbar-color: rgba(245, 184, 65, 0.35) var(--bg-canvas);
+    scrollbar-width: thin;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html,
+    body {
+      scroll-behavior: auto;
+    }
+  }
+
+  #root {
+    overflow-x: clip;
+    width: 100%;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #090a0d;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent-ring);
+    outline-offset: 2px;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 184, 65, 0.45);
+}
